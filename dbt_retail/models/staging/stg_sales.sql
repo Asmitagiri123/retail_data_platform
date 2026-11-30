@@ -1,3 +1,9 @@
+{{ config(
+    materialized='incremental',
+    unique_key='sales_line_key',
+    incremental_strategy='merge'
+) }}
+
 select
     txn_id || '-' || line_no                 as sales_line_key,
     txn_id,
@@ -17,3 +23,7 @@ select
     ingested_at
 from {{ ref('stg_sales_checked') }}
 where reject_reason is null
+
+{% if is_incremental() %}
+  and ingested_at >= (select dateadd('day', -2, max(ingested_at)) from {{ this }})
+{% endif %}

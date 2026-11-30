@@ -2,67 +2,199 @@ version: 2
 
 models:
   - name: stg_sales
+    description: Valid sales lines (one row per invoice line). Duplicates are removed and bad rows are moved to quarantine_sales.
     columns:
       - name: sales_line_key
-        tests: [unique, not_null]
+        description: Unique key of the line (txn_id and line_no).
+        data_tests:
+          - unique
+          - not_null
+      - name: txn_id
+        description: Invoice (bill) number.
+        data_tests:
+          - not_null
+      - name: line_no
+        description: Line number inside the invoice.
+        data_tests:
+          - not_null
       - name: store_id
-        tests:
+        description: Store where the sale happened.
+        data_tests:
           - not_null
           - relationships:
-              to: ref('stg_stores')
-              field: store_id
+              arguments:
+                to: ref('stg_stores')
+                field: store_id
       - name: product_id
-        tests:
+        description: Product that was sold.
+        data_tests:
           - not_null
           - relationships:
-              to: ref('stg_products')
-              field: product_id
+              arguments:
+                to: ref('stg_products')
+                field: product_id
       - name: customer_id
-        tests:
+        description: Loyalty customer. Empty for anonymous customers.
+        data_tests:
           - relationships:
-              to: ref('stg_customers')
-              field: customer_id
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: quantity
+        description: Number of items sold (always more than zero in this model).
+        data_tests:
+          - not_null
+      - name: unit_price
+        description: Price of one item on the day of the sale (NPR).
+        data_tests:
+          - not_null
+      - name: net_amount
+        description: Line amount after discount (NPR).
+        data_tests:
+          - not_null
       - name: payment_method
-        tests:
+        description: How the customer paid.
+        data_tests:
           - accepted_values:
-              values: ['CASH', 'CARD', 'ESEWA', 'KHALTI', 'FONEPAY']
+              arguments:
+                values: ['CASH', 'CARD', 'ESEWA', 'KHALTI', 'FONEPAY']
       - name: channel
-        tests:
+        description: Sales channel.
+        data_tests:
           - accepted_values:
-              values: ['IN_STORE', 'APP']
+              arguments:
+                values: ['IN_STORE', 'APP']
+      - name: event_ts
+        description: Date and time of the sale.
+        data_tests:
+          - not_null
 
   - name: stg_returns
+    description: Returned invoice lines. Some returns point to an invoice that does not exist, so that test only warns.
     columns:
       - name: return_id
-        tests: [unique, not_null]
+        description: Unique return number.
+        data_tests:
+          - unique
+          - not_null
       - name: txn_id
-        tests:
+        description: Invoice the item was bought on.
+        data_tests:
           - relationships:
-              to: ref('stg_sales')
-              field: txn_id
+              arguments:
+                to: ref('stg_sales')
+                field: txn_id
               config:
                 severity: warn
+      - name: quantity
+        description: Number of items returned.
+        data_tests:
+          - not_null
+      - name: refund_amount
+        description: Money given back to the customer (NPR).
+        data_tests:
+          - not_null
+      - name: reason_code
+        description: Reason for the return.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['CHANGED_MIND', 'DAMAGED', 'EXPIRED', 'WRONG_ITEM', 'QUALITY']
 
   - name: stg_products
+    description: Product master (latest state, cleaned).
     columns:
       - name: product_id
-        tests: [unique, not_null]
+        description: Unique product code.
+        data_tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: Product name.
+        data_tests:
+          - not_null
+      - name: category
+        description: Main product category.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Grocery', 'Dairy', 'Beverages', 'Snacks', 'Fresh Produce', 'Household', 'Personal Care', 'Electronics', 'Clothing']
+      - name: supplier_id
+        description: Supplier of the product.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_suppliers')
+                field: supplier_id
+      - name: list_price
+        description: Current selling price of one item (NPR).
+        data_tests:
+          - not_null
+      - name: cost
+        description: Purchase cost of one item (NPR).
+        data_tests:
+          - not_null
+      - name: status
+        description: Product status.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['ACTIVE', 'DISCONTINUED']
 
   - name: stg_customers
+    description: Loyalty customer master (latest state, cleaned).
     columns:
       - name: customer_id
-        tests: [unique, not_null]
-      - name: loyalty_tier
-        tests:
+        description: Unique customer code.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: Customer name, in capital first letters.
+        data_tests:
+          - not_null
+      - name: city
+        description: City of the customer.
+        data_tests:
           - accepted_values:
-              values: ['BRONZE', 'SILVER', 'GOLD', 'PLATINUM']
+              arguments:
+                values: ['Kathmandu', 'Lalitpur', 'Bhaktapur', 'Pokhara', 'Biratnagar', 'Butwal']
+      - name: loyalty_tier
+        description: Loyalty level.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['BRONZE', 'SILVER', 'GOLD', 'PLATINUM']
+      - name: signup_date
+        description: Date the customer joined the loyalty program.
+        data_tests:
+          - not_null
 
   - name: stg_stores
+    description: Store master data.
     columns:
       - name: store_id
-        tests: [unique, not_null]
+        description: Unique store code.
+        data_tests:
+          - unique
+          - not_null
+      - name: format
+        description: Store type.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['HYPERMARKET', 'SUPERMARKET']
 
   - name: stg_suppliers
+    description: Supplier master data.
     columns:
       - name: supplier_id
-        tests: [unique, not_null]
+        description: Unique supplier code.
+        data_tests:
+          - unique
+          - not_null
+      - name: supplier_name
+        description: Supplier company name.
+        data_tests:
+          - not_null
