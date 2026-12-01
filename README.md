@@ -219,22 +219,54 @@ The project uses data-quality practices such as:
 
 A failed task should be investigated through Airflow task logs and the relevant source or target table.
 
-## Analytics and Dashboard
 
-Power BI consumes the Gold reporting aggregates.
+## Power BI Dashboard
 
-Current dashboard source tables:
+The Power BI dashboard provides an interactive overview of retail sales performance, store performance, customer loyalty, festival sales impact, product performance, and return analysis.
+
+### Dashboard Preview
+
+![Retail Dashboard](docs/images/powerbi_dashboard_overview.png)
+
+### Data Sources
+
+The dashboard is built using the following Gold-layer tables from Snowflake:
+
+**Fact Tables**
+- `fct_sales`
+- `fct_returns`
+
+**Dimension Tables**
+- `dim_date`
+- `dim_customer`
+- `dim_product`
+- `dim_store`
+- `dim_payment_method`
+
+**Aggregate Tables**
 - `agg_daily_sales`
 - `agg_festival_impact`
 - `agg_loyalty_contribution`
 - `agg_return_kpis`
 - `agg_top_products`
 
-Current measures include:
-- Margin %
-- Return Rate
+### Key Metrics
+- Total Revenue
+- Total Orders
+- Units Sold
+- Profit Margin %
 
-Describe the actual visuals, filters, KPI definitions, and findings in [`docs/power_bi_dashboard.md`](docs/power_bi_dashboard.md). Add screenshots and measured findings from the completed dashboard. Do not publish illustrative or assumed business results as actual findings.
+### Dashboard Features
+- Date and City filters
+- Daily Revenue Trend
+- Revenue by Store
+- Festival Sales Impact
+- Revenue by Loyalty Tier
+- Return Rate by Category
+- Top 10 Products by Revenue
+
+Screenshots of the completed Power BI dashboard are available in the docs/images/ folder.
+
 
 ## Repository Structure
 
