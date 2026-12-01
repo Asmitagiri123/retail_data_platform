@@ -267,6 +267,12 @@ The dashboard is built using the following Gold-layer tables from Snowflake:
 
 Screenshots of the completed Power BI dashboard are available in the docs/images/ folder.
 
+The interactive dashboard was developed using Power BI Desktop.
+
+[Download Power BI Dashboard (.pbix)](powerbi/retail_dashboard.pbix)
+
+![Dashboard Overview](docs/images/powerbi_dashboard_overview.png)
+
 
 ## Repository Structure
 
