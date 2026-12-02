@@ -1,5 +1,5 @@
 """dbt DAG: Astronomer Cosmos turns every dbt model, seed, snapshot and test into an Airflow task."""
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from cosmos import DbtDag, RenderConfig
 from cosmos.constants import TestBehavior
@@ -16,6 +16,7 @@ retail_dbt_transform = DbtDag(
     start_date=datetime(2026, 11, 24),
     schedule=None,                                
     catchup=False,
+    default_args={"retries": 2, "retry_delay": timedelta(minutes=1)},
     max_active_tasks=2,                           
     is_paused_upon_creation=False,                
     tags=["retail", "dbt", "cosmos"],
