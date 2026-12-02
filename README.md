@@ -1,4 +1,4 @@
-# Retail Data Engineering Platform: Bhatbhateni-Inspired
+# Retail Data Platform: Bhatbhateni-Inspired
 
 An end-to-end, Nepal-oriented retail data engineering project that simulates daily retail operations, ingests raw CSV data into Snowflake, transforms it through a Medallion architecture using dbt, orchestrates workflows with Apache Airflow, and delivers business insights through Power BI.
 
