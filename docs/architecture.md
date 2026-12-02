@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document explains the architecture of the Nepal Retail Data Engineering Platform and the responsibilities of each component.
+This document explains the architecture of the Retail Data Engineering Platform and the responsibilities of each component.
 
 ## 2. High-level flow
 
@@ -70,4 +70,4 @@ Connects to selected Gold-layer reporting tables to present KPIs, trends, compar
 
 ## 6. Architecture diagram for final presentation
 
-Replace or supplement the diagram above with a screenshot/export of the final implemented architecture. Ensure the diagram matches the actual deployed services and task dependencies.
+![alt text](image.png)

@@ -18,7 +18,7 @@ The ingestion/orchestration DAG is designed to:
 6. Run source freshness checks.
 7. Trigger the dbt transformation DAG and wait for completion.
 
-The current project configuration has used a daily schedule, a start date around 2026-11-24, `catchup=False`, and `max_active_runs=1`. Verify the live DAG configuration before documenting these as final operational settings.
+The current project configuration has used a daily schedule, a start date around 2026-11-24, `catchup=False`, and `max_active_runs=1`. 
 
 ### `retail_dbt_transform`
 
@@ -57,7 +57,6 @@ The current design includes:
 - A file sensor with a configured timeout.
 - A branch/skip path when no new data is detected.
 
-Verify the exact retry counts, delays, sensor timeout, and schedule in the current source code.
 
 ## 5. Monitoring
 
@@ -82,11 +81,3 @@ When a task fails:
 6. Check Snowflake permissions and target objects if the task interacts with Snowflake.
 7. Retry only after understanding and addressing the failure cause.
 
-## 7. Evidence to capture
-
-Add screenshots of:
-- The DAG list.
-- The ingestion DAG Graph view.
-- A successful DAG Grid view.
-- A representative task log.
-- The Cosmos/dbt transformation DAG.

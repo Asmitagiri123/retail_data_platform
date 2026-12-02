@@ -13,8 +13,6 @@ The synthetic generator is designed to include selected data-quality scenarios, 
 - Late-arriving event timestamps.
 - Return records referencing unknown transactions.
 
-Verify the actual configured rates and current generated sample before publishing numeric percentages.
-
 ## 3. Bronze traceability
 
 Raw tables retain source-level records and ingestion metadata such as:
@@ -61,15 +59,6 @@ Recommended checks:
 - Sales totals in fact tables versus aggregate tables.
 - Return totals and refund amounts with orphan returns handled consistently.
 
-## 8. Recording test evidence
 
-For each important test, record:
-- Test name.
-- Date/time executed.
-- Model/table checked.
-- Expected result.
-- Actual result.
-- Pass/fail status.
-- Screenshot or query output reference.
 
-Do not state that a test passed unless it has actually been executed successfully.
+

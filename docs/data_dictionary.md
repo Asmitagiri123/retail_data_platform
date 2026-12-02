@@ -1,6 +1,6 @@
 # Data Dictionary
 
-This document describes the principal source datasets and warehouse objects. Confirm exact column names and types against the current Snowflake DDL/dbt models before treating this as a final schema contract.
+This document describes the principal source datasets and warehouse objects. 
 
 ## 1. Source master datasets
 
