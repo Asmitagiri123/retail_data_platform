@@ -1,8 +1,7 @@
-# Nepal Retail Data Engineering Platform
+# Retail Data Engineering Platform: Bhatbhateni-Inspired
 
 An end-to-end, Nepal-oriented retail data engineering project that simulates daily retail operations, ingests raw CSV data into Snowflake, transforms it through a Medallion architecture using dbt, orchestrates workflows with Apache Airflow, and delivers business insights through Power BI.
 
-> **Project status:** Update the status, screenshots, run dates, row counts, and measured dashboard findings to match your final working implementation before publishing this repository.
 
 ## Table of Contents
 
@@ -203,7 +202,6 @@ The ingestion and dbt transformation workflows are represented by the Airflow DA
 - `retail_daily_pipeline`
 - `retail_dbt_transform`
 
-Confirm the actual DAG IDs, task IDs, schedule, and dependency graph in the running Airflow UI before using this description in a final presentation.
 
 ## Data Quality and Reliability
 
@@ -270,8 +268,6 @@ Screenshots of the completed Power BI dashboard are available in the docs/images
 The interactive dashboard was developed using Power BI Desktop.
 
 [Download Power BI Dashboard (.pbix)](powerbi/retail_dashboard.pbix)
-
-![Dashboard Overview](docs/images/powerbi_dashboard_overview.png)
 
 
 ## Repository Structure
