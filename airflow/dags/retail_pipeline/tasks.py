@@ -42,9 +42,9 @@ def wait_for_source_files(ds=None) -> bool:
 @task.branch(task_id="check_new_data")
 def check_new_data(ds=None) -> str:
     with open(LANDING_DIR / ds / "sales.csv", newline="", encoding="utf-8") as f:
-        rows = sum(1 for _ in csv.reader(f)) - 1          # minus the header line
+        rows = sum(1 for _ in csv.reader(f)) - 1          
     log.info("sales.csv has %d rows", rows)
-    return "load_to_bronze" if rows > 0 else "skip_load"   # the id of the next task
+    return "load_to_bronze" if rows > 0 else "skip_load"  
 
 
 @task(task_id="load_to_bronze")

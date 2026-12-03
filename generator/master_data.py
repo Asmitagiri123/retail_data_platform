@@ -66,7 +66,7 @@ def build_products(suppliers: pd.DataFrame) -> pd.DataFrame:
         subs, (pmin, pmax), (mmin, mmax) = CATALOG[category]
         sub_category = random.choice(subs)
         brand = random.choice(BRANDS)
-        list_price = round(random.uniform(pmin, pmax) / 5) * 5  # prices in multiples of 5
+        list_price = round(random.uniform(pmin, pmax) / 5) * 5  
         cost = round(list_price * (1 - random.uniform(mmin, mmax)), 2)
         rows.append((
             f"P{i:04d}", f"{brand} {sub_category}", brand, category, sub_category,
